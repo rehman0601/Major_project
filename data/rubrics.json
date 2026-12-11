@@ -1,0 +1,289 @@
+[
+  {
+    "role_id": "swe_backend_l5",
+    "role_title": "Senior Backend Software Engineer",
+    "department": "Core Platform Engineering",
+    "level": "L5",
+    "passing_average_threshold": 3.0,
+    "calibration_guidelines": "Require >= 3.0 average on both must-have criteria (System Design, Production Coding). Any score spread >= 2 on a criterion or mixed panel signals triggers mandatory disagreement surfacing and committee discussion before an offer decision.",
+    "criteria": [
+      {
+        "criterion_id": "system_design",
+        "name": "System Design & Distributed Architecture",
+        "description": "Ability to design scalable, fault-tolerant distributed backends with clear data flow, partitioning, failure modes, and tradeoff reasoning.",
+        "weight": 0.30,
+        "must_have": true,
+        "level_anchors": {
+          "1": "Cannot decompose requirements or ignores failure modes, bottlenecks, and consistency boundaries.",
+          "2": "Produces a basic single-node architecture; misses scaling limits, idempotency, or replication tradeoffs.",
+          "3": "Designs sound distributed services, articulates clear tradeoffs around consistency, caching, and queues.",
+          "4": "Exceptional depth across partitioning, backpressure, multi-region failover, and operational cost tradeoffs."
+        },
+        "evaluation_signals": [
+          "Explicitly reasons about idempotency, retries, and backpressure",
+          "Quantifies throughput, storage, and p99 latency bounds",
+          "Identifies single points of failure without prompting"
+        ]
+      },
+      {
+        "criterion_id": "coding_reliability",
+        "name": "Production Coding & Reliability",
+        "description": "Code correctness, concurrency safety, error handling, edge-case coverage, and testing discipline.",
+        "weight": 0.25,
+        "must_have": true,
+        "level_anchors": {
+          "1": "Code has fundamental logic bugs, unhandled exceptions, or fails to compile/run mentally.",
+          "2": "Works on happy path only; misses race conditions, boundary inputs, or meaningful test cases.",
+          "3": "Clean, modular, well-tested implementation covering common edge cases and failure recovery.",
+          "4": "Production-grade code with crisp invariants, concurrency correctness, and comprehensive tests."
+        },
+        "evaluation_signals": [
+          "Writes clean interfaces and modular helper functions",
+          "Proactively catches race conditions and boundary cases",
+          "Includes deterministic tests and clear error propagation"
+        ]
+      },
+      {
+        "criterion_id": "debugging_operations",
+        "name": "Debugging, Observability & Operations",
+        "description": "Systematic root-cause analysis, telemetry design, incident response, and capacity planning.",
+        "weight": 0.20,
+        "must_have": false,
+        "level_anchors": {
+          "1": "Guesses randomly when debugging; no structured hypothesis testing or observability thinking.",
+          "2": "Focuses on surface symptoms rather than isolating root causes via logs, metrics, or traces.",
+          "3": "Uses structured triage with metrics, traces, and logs to isolate failures and prevent recurrence.",
+          "4": "Demonstrates mature incident leadership, deep systems diagnostics, and proactive SLO/alert design."
+        },
+        "evaluation_signals": [
+          "Separates symptoms from root causes with telemetry",
+          "Designs actionable alerts and blameless post-mortem mitigations"
+        ]
+      },
+      {
+        "criterion_id": "cross_team_collaboration",
+        "name": "Technical Communication & Collaboration",
+        "description": "Clarity in articulating tradeoffs, receptiveness to feedback, and alignment across engineering and product partners.",
+        "weight": 0.15,
+        "must_have": false,
+        "level_anchors": {
+          "1": "Defensive or dismissive during technical pushback; unclear explanations.",
+          "2": "Communicates unevenly or resists course-correction when assumptions are challenged.",
+          "3": "Clear, structured communicator who welcomes feedback and adjusts designs constructively.",
+          "4": "Elevates the conversation, synthesizes competing perspectives, and builds crisp cross-team consensus."
+        },
+        "evaluation_signals": [
+          "Receptive to interviewer hints and architectural pushback",
+          "Explains complex tradeoffs clearly without jargon overload"
+        ]
+      },
+      {
+        "criterion_id": "ownership_execution",
+        "name": "Ownership & Delivery Rigor",
+        "description": "Accountability for end-to-end delivery, pragmatic scoping, and blameless learning from past mistakes.",
+        "weight": 0.10,
+        "must_have": false,
+        "level_anchors": {
+          "1": "Blames others for project failures; avoids accountability for technical outcomes.",
+          "2": "Takes narrow task-level view without owning rollout, migration risk, or long-term maintenance.",
+          "3": "Owns features end-to-end including rollout, monitoring, and honest reflection on missteps.",
+          "4": "Drives ambiguous multi-quarter initiatives to completion with strong operational accountability."
+        },
+        "evaluation_signals": [
+          "Takes personal ownership of past technical missteps",
+          "Plans safe migrations, rollbacks, and staged rollouts"
+        ]
+      }
+    ]
+  },
+  {
+    "role_id": "ml_engineer_senior",
+    "role_title": "Senior ML / AI Engineer",
+    "department": "Applied AI & Agents",
+    "level": "L5",
+    "passing_average_threshold": 3.0,
+    "calibration_guidelines": "Require >= 3.0 on both ML System Architecture and Evaluation & Guardrails. Candidates strong on hype/demos but weak on offline evaluation or safety guardrails must be flagged for Hold or Lean No Hire.",
+    "criteria": [
+      {
+        "criterion_id": "ml_system_architecture",
+        "name": "RAG, Agents & ML System Architecture",
+        "description": "Design of retrieval pipelines, agent workflows, tool orchestration, context management, and production serving.",
+        "weight": 0.30,
+        "must_have": true,
+        "level_anchors": {
+          "1": "Treats LLM/ML components as magic black boxes with no retrieval, chunking, or state design.",
+          "2": "Builds naive prompt chains; overlooks retrieval failure modes, state persistence, or latency budgets.",
+          "3": "Designs sound hybrid RAG/agent pipelines with clear tool boundaries, state recovery, and latency controls.",
+          "4": "Deep architectural mastery of retrieval ranking, structured generation, caching, and fault-tolerant orchestration."
+        },
+        "evaluation_signals": [
+          "Addresses chunking, hybrid retrieval, and reranking tradeoffs",
+          "Designs deterministic schemas, retries, and tool-call boundaries"
+        ]
+      },
+      {
+        "criterion_id": "eval_experimentation",
+        "name": "Evaluation Rigor & Guardrails",
+        "description": "Designing offline benchmark datasets, groundedness metrics, regression gates, and safety/policy guardrails.",
+        "weight": 0.25,
+        "must_have": true,
+        "level_anchors": {
+          "1": "Relies purely on ad-hoc 'vibes' checking; cannot articulate precision/recall or hallucination metrics.",
+          "2": "Mentions generic accuracy without task-specific golden sets, slices, or guardrail enforcement.",
+          "3": "Builds reproducible eval suites with labeled edge cases, citation checks, and refusal guardrails.",
+          "4": "Architects end-to-end eval harnesses linking offline error taxonomies to online A/B guardrails."
+        },
+        "evaluation_signals": [
+          "Defines concrete failure taxonomies and golden eval datasets",
+          "Implements deterministic verification alongside LLM judges"
+        ]
+      },
+      {
+        "criterion_id": "coding_ml_infra",
+        "name": "Python Engineering & Inference Infrastructure",
+        "description": "Clean production Python, async orchestration, batching, caching, and observability for ML workloads.",
+        "weight": 0.20,
+        "must_have": false,
+        "level_anchors": {
+          "1": "Notebook-only scripting habits with brittle code and unhandled I/O failures.",
+          "2": "Working scripts but lacks typing, async safety, or latency/memory awareness.",
+          "3": "Clean typed Python services with sensible timeouts, structured schemas, and telemetry.",
+          "4": "High-throughput, well-tested production ML services with profiling and cost optimization."
+        },
+        "evaluation_signals": [
+          "Uses strong typing, schema validation, and async/timeout controls",
+          "Profiles token/GPU bottlenecks and optimizes batching"
+        ]
+      },
+      {
+        "criterion_id": "research_judgment",
+        "name": "Modeling Judgment & Cost/Quality Tradeoffs",
+        "description": "Choosing between prompting, RAG, fine-tuning, and smaller models grounded in empirical evidence.",
+        "weight": 0.15,
+        "must_have": false,
+        "level_anchors": {
+          "1": "Defaults to over-complex fine-tuning or largest model regardless of data or latency.",
+          "2": "Struggles to justify model selection or diagnose data vs. prompt vs. retrieval bottlenecks.",
+          "3": "Balances accuracy, latency, and cost pragmatically using ablations and error analysis.",
+          "4": "Demonstrates exceptional empirical judgment across distillation, routing, and systematic ablations."
+        },
+        "evaluation_signals": [
+          "Justifies RAG vs. fine-tuning using concrete error modes",
+          "Proposes simple baselines before complex multi-agent architectures"
+        ]
+      },
+      {
+        "criterion_id": "stakeholder_clarity",
+        "name": "Product Framing & Cross-Functional Clarity",
+        "description": "Translating ambiguous business problems into measurable AI specifications and risk disclosures.",
+        "weight": 0.10,
+        "must_have": false,
+        "level_anchors": {
+          "1": "Cannot connect modeling work to user outcomes or operational risk.",
+          "2": "Focuses only on offline metrics without considering UX latency or human-in-the-loop fallback.",
+          "3": "Aligns AI capabilities with user workflows, failure UX, and clear stakeholder expectations.",
+          "4": "Shapes product roadmap by identifying high-leverage AI primitives and safe human review loops."
+        },
+        "evaluation_signals": [
+          "Designs graceful human-in-the-loop review and fallback UX",
+          "Communicates model limitations transparently to PMs"
+        ]
+      }
+    ]
+  },
+  {
+    "role_id": "product_manager_senior",
+    "role_title": "Senior Product Manager, AI Platform",
+    "department": "Product Management",
+    "level": "L5",
+    "passing_average_threshold": 3.0,
+    "calibration_guidelines": "Require >= 3.0 on Product Strategy and Execution & Metrics. Strong visionary storytelling cannot compensate for weak metric rigor or inability to partner credibly with engineering.",
+    "criteria": [
+      {
+        "criterion_id": "product_strategy",
+        "name": "Product Strategy & Prioritization",
+        "description": "Market framing, sequencing bets, saying no with conviction, and articulating durable product differentiation.",
+        "weight": 0.30,
+        "must_have": true,
+        "level_anchors": {
+          "1": "Lists disconnected features without clear user segment, wedge, or prioritization logic.",
+          "2": "Generic strategy frameworks without sharp tradeoffs or defensible platform differentiation.",
+          "3": "Clear strategic thesis, crisp prioritization criteria, and realistic multi-quarter sequencing.",
+          "4": "Compelling, contrarian-yet-grounded platform strategy balancing near-term adoption and moat."
+        },
+        "evaluation_signals": [
+          "Explicitly explains what NOT to build and why",
+          "Connects customer pain to platform leverage"
+        ]
+      },
+      {
+        "criterion_id": "execution_metrics",
+        "name": "Execution Rigor & Success Metrics",
+        "description": "Defining north-star and guardrail metrics, experiment design, and post-launch iteration.",
+        "weight": 0.25,
+        "must_have": true,
+        "level_anchors": {
+          "1": "Vanity metrics only; no experimentation plan or counter-metrics.",
+          "2": "Proposes broad KPIs without operational definitions, baselines, or failure guardrails.",
+          "3": "Defines primary metrics, guardrail counter-metrics, and phased rollout criteria cleanly.",
+          "4": "Deep metric decomposition tying product loops, retention cohorts, and reliability SLAs."
+        },
+        "evaluation_signals": [
+          "Pairs adoption metrics with quality/trust guardrail metrics",
+          "Grounds launch decisions in cohort and funnel diagnostics"
+        ]
+      },
+      {
+        "criterion_id": "technical_depth",
+        "name": "Technical Fluency & AI Platform Depth",
+        "description": "Ability to engage engineers credibly on APIs, latency/cost tradeoffs, RAG limitations, and evaluation constraints.",
+        "weight": 0.20,
+        "must_have": false,
+        "level_anchors": {
+          "1": "Misunderstands basic system constraints; treats engineering estimates as black magic.",
+          "2": "Uses AI buzzwords superficially; struggles with latency, rate limits, or retrieval tradeoffs.",
+          "3": "Understands API contracts, LLM cost/latency constraints, and partners effectively on scoping.",
+          "4": "Exceptional technical intuition; co-designs pragmatic architectures and eval gates with tech leads."
+        },
+        "evaluation_signals": [
+          "Reasons accurately about latency, context limits, and evaluation costs",
+          "Collaborates constructively with engineering on scope cuts"
+        ]
+      },
+      {
+        "criterion_id": "cross_functional_influence",
+        "name": "Cross-Functional Influence & Alignment",
+        "description": "Resolving stakeholder conflict, navigating executive reviews, and aligning Engineering, Design, and GTM.",
+        "weight": 0.15,
+        "must_have": false,
+        "level_anchors": {
+          "1": "Avoids conflict or dictates requirements top-down without listening.",
+          "2": "Struggles to reconcile competing sales/engineering asks with structured evidence.",
+          "3": "Builds trust across functions through transparent tradeoffs and data-backed alignment.",
+          "4": "Unifies contentious stakeholders around decisive, auditable product commitments."
+        },
+        "evaluation_signals": [
+          "Uses customer evidence rather than authority to resolve disagreements",
+          "Communicates risks proactively to leadership"
+        ]
+      },
+      {
+        "criterion_id": "user_empathy",
+        "name": "Customer Discovery & Workflow Empathy",
+        "description": "Uncovering root user pain beyond feature requests and designing intuitive end-to-end workflows.",
+        "weight": 0.10,
+        "must_have": false,
+        "level_anchors": {
+          "1": "Designs from internal assumptions with zero validation from user workflows.",
+          "2": "Takes customer feature requests literally without diagnosing underlying workflow friction.",
+          "3": "Synthesizes user interviews into sharp workflow insights and high-signal prototypes.",
+          "4": "Uncovers non-obvious workflow bottlenecks that unlock step-change user trust and adoption."
+        },
+        "evaluation_signals": [
+          "Distinguishes stated customer requests from observed workflow friction",
+          "Designs trust and auditability directly into user journeys"
+        ]
+      }
+    ]
+  }
+]
